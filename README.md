@@ -29,7 +29,7 @@ The default 4- and 2-cluster settings follow the original notebook demonstration
 
 ## Run on Windows, macOS or Linux
 
-Use Python 3.11 or 3.12 and install dependencies in an isolated virtual environment:
+Use Python 3.11, 3.12 or 3.13 and install dependencies in an isolated virtual environment:
 
 ```bash
 python -m venv .venv
@@ -78,7 +78,7 @@ python -m unittest discover -s tests -v
 python scripts/run_notebook.py
 ```
 
-GitHub Actions runs these checks on Python 3.11 and 3.12, plus a CLI smoke test. Unit tests cover the 41-record source dataset, deterministic repeatability, basic PCA properties, CSV validation, invalid cluster counts, and generated report files.
+GitHub Actions runs these checks on Python 3.11, 3.12 and 3.13, plus a CLI smoke test. Unit tests cover the 41-record source dataset, deterministic repeatability, basic PCA properties, CSV validation, invalid cluster counts, and generated report files.
 
 ## Limitations
 
