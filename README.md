@@ -4,11 +4,20 @@ This project uses **unsupervised machine learning** to group 41 cryptocurrencies
 
 **Important:** Clusters are descriptive groupings, not forecasts, price targets, trading signals, or investment recommendations.
 
-## What changed in the cleanup
+## Results
 
-The old notebook normalized market features but mistakenly fit the first K-means model and PCA using **unscaled** raw data. This made the results sensitive to feature scale and inconsistent with the assignment's described approach.
+From `python crypto_clustering.py` on the bundled 41-coin snapshot (seed 1):
 
-The notebook now uses a consistent pipeline:
+- **PCA:** three principal components keep **89.5%** of the variance in the seven standardized features (37.2%, 34.7% and 17.6%).
+- **Elbow:** inertia drops steeply up to k = 4 and flattens after it, both on the standardized features (287 to 79) and in PCA space (257 to 50).
+- **K-means, k = 4 on standardized features:** groups of 26, 13, 1 and 1 coins. The two single-coin clusters are `celsius-degree-token` and `ethlend`, whose returns are far from the rest.
+- **K-means, k = 2 on PCA coordinates:** 38 coins in one group and 3 outliers (`theta-token`, `ethlend`, `celsius-degree-token`).
+
+In this sample the clusters mostly separate a few extreme movers from everything else.
+
+## Approach
+
+The notebook and the command-line script share one pipeline:
 
 1. Load the historical market CSV, validate identifiers and all numeric features.
 2. Standardize each of the seven return features using `StandardScaler`.
@@ -71,12 +80,12 @@ python scripts/run_notebook.py
 
 GitHub Actions runs these checks on Python 3.11 and 3.12, plus a CLI smoke test. Unit tests cover the 41-record source dataset, deterministic repeatability, basic PCA properties, CSV validation, invalid cluster counts, and generated report files.
 
-## Limitations and interview discussion
+## Limitations
 
+- An earlier version of the notebook fit the first K-means model and PCA on unscaled data. Both now use standardized features, and the old saved outputs were cleared.
 - The CSV is a **historical snapshot**, not a live crypto data feed. No real-time prices are queried.
 - K-means assumes Euclidean feature proximity; the observed clusters can change with features, sample composition, scaling, and `k`.
 - PCA maximizes explained variance in the sample. It does not guarantee that the resulting components predict anything.
 - Unit tests verify deterministic behavior and data constraints, not financial usefulness or a uniquely correct choice of clusters.
-- For internship interviews, discuss data validation, the importance of scaling before PCA/K-means, algorithmic reproducibility, and why unsupervised models need careful interpretation.
 
 The original exercise is preserved in [Starter_Code/crypto_investments.ipynb](Starter_Code/crypto_investments.ipynb).
